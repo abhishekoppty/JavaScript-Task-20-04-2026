@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Task</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 20px;
+            margin: 50px;
+        }
+        input {
+            padding: 8px;
+            font-size: 16px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            margin: 5px;
+            cursor: pointer;
+            border: none;
+            border-radius: 4px;
+            background-color: skyblue;
+        }
+
+        button:hover {
+            background-color: deepskyblue;
+            transition: 0.3s;
+        }
+        
+        h3 {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <input type="text" id="inputField" placeholder="Enter heading">
+    <button onclick="setCustomHeading()">Set Heading</button>
+    <h3 id="heading"></h3>
+
+    <button onclick="changeBg()">Change Background</button>
+    <br>
+
+    <button onclick="showTime()">Show Time</button>
+    <p id="time"></p>
+
+    <h3 id="count">Count: 0</h3>
+    <button onclick="incrementCount()">+</button>
+    <button onclick="decrementCount()">-</button>
+    <br>
+
+    <button onclick="resetAll()">Reset</button>
+    <button onclick="darkMode()">Dark Mode</button>
+
+    <script>
+        function setCustomHeading() {
+            const input = document.getElementById('inputField').value;
+            document.getElementById('heading').innerText = input;   
+
+            let h = Math.floor(Math.random()*360);
+            document.getElementById("heading").style.color = "hsl(" + h + ", 69%, 50%)";
+        }
+
+        function changeBg() {
+            let r = Math.floor(Math.random()*256);
+            let g = Math.floor(Math.random()*256);
+            let b = Math.floor(Math.random()*256);
+            document.body.style.backgroundColor = "rgb(" + r + ", " + g + ", " + b + ")";
+        }
+
+        function showTime() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString();
+            document.getElementById('time').innerText = "Current Time: " + timeString;
+        }
+        
+        let count = 0;
+        function incrementCount() {
+            count++;
+            document.getElementById('count').innerText = "Count: " + count;
+
+            if(count > 0) {
+                document.getElementById('count').style.color = "green";
+            } else if(count < 0) {
+                document.getElementById('count').style.color = "red";
+            } else {
+                document.getElementById('count').style.color = "black";
+            }
+        }
+
+        function decrementCount() {
+            count--;
+            document.getElementById('count').innerText = "Count: " + count;
+
+            if(count > 0) {
+                document.getElementById('count').style.color = "green";
+            } else if(count < 0) {
+                document.getElementById('count').style.color = "red";
+            } else {
+                document.getElementById('count').style.color = "black";
+            }
+
+        }
+
+        function darkMode() {
+            document.body.style.backgroundColor = "black";
+            document.body.style.color = "white";
+        }
+
+        function resetAll() {
+            document.getElementById('heading').innerText = "";
+            document.getElementById('time').innerText = "";
+            count = 0;
+            document.getElementById('count').innerText = "Count: " + count;
+            document.getElementById('count').style.color = "black";
+            document.body.style.backgroundColor = "";
+            document.body.style.color = ""; 
+        }
+
+
+    </script>
+</body> 
+</html>
+    
